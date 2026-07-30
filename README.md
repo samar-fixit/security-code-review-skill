@@ -36,20 +36,17 @@ paths, tech stack). See the "Layering repo-specific context" section in
 
 ## Install
 
-**As a global skill** (available in every project):
+**Global skill** (available in every project) — one line:
 
 ```sh
-mkdir -p ~/.claude/skills/security-code-review
-curl -sL https://raw.githubusercontent.com/samar-fixit/security-code-review-skill/main/SKILL.md \
-  -o ~/.claude/skills/security-code-review/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/samar-fixit/security-code-review-skill/main/skill.sh | sh
 ```
 
-**As a project skill** (scoped to one repo):
+**Project skill** (scoped to one repo) — pass a destination:
 
 ```sh
-mkdir -p .claude/skills/security-code-review
-curl -sL https://raw.githubusercontent.com/samar-fixit/security-code-review-skill/main/SKILL.md \
-  -o .claude/skills/security-code-review/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/samar-fixit/security-code-review-skill/main/skill.sh \
+  | sh -s -- .claude/skills/security-code-review
 ```
 
 Claude Code picks up skills from either location automatically — no
